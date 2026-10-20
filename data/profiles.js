@@ -45,12 +45,12 @@ export const profiles = [
          空のままビルドすると「未入力」として一覧で知らせます。
        ------------------------------------------------------------ */
 
-    name: "",       // ★ 本名（日本語）      例: "伊藤 太郎"
-    nameLatin: "",  // ★ 本名（ローマ字）    例: "Taro Ito"
+    name: "伊藤　日菜美",       // ★ 本名（日本語）      例: "伊藤 太郎"
+    nameLatin: "HINAMI ITO",  // ★ 本名（ローマ字）    例: "Taro Ito"
 
     facts: [
-      { label: "専攻", value: "" },   // ★ 大学・学部・専攻  例: "△△芸術大学 美術学部 油画専攻"
-      { label: "拠点", value: "" },   // ★ 住んでいる地域    例: "東京"
+      { label: "専攻", value: "武蔵野美術大学　絵画表現コース　油絵学科" },   // ★ 大学・学部・専攻  例: "△△芸術大学 美術学部 油画専攻"
+      { label: "拠点", value: "三重県" },   // ★ 住んでいる地域    例: "東京"
 
       /* ↓ この 2 行は埋まっています。変えたいときだけ触ってください */
       { label: "興味", value: "フロントエンド / UI 設計 / インタラクション" },
@@ -58,7 +58,7 @@ export const profiles = [
     ],
 
     contact: {
-      email: "",   // ★ 連絡先メールアドレス  例: "taro.ito@gmail.com"
+      email: "itou84214@gmail.com",   // ★ 連絡先メールアドレス  例: "taro.ito@gmail.com"
 
       links: [
         /* ★ GitHub の ID を 2 か所に入れます。
@@ -66,7 +66,7 @@ export const profiles = [
                 href:   "https://github.com/taro-ito"
                 handle: "@taro-ito"
               href が空のままなら、この行はページに出ません。          */
-        { label: "GitHub", href: "", handle: "" },
+        { label: "GitHub", href: "https://github.com/itou84214-sketch", handle: "@itou84214-sketch" },
 
         /* 他にも載せたいものがあれば、上の行をコピーして label を変えてください。
            例: { label: "X", href: "https://x.com/____", handle: "@____" }, */

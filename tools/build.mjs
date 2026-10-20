@@ -371,6 +371,8 @@ async function build() {
   for (const entry of await readdir(ROOT, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     if (["assets", "data", "tools", "works"].includes(entry.name)) continue;
+    /* .git や .vscode など、ドットで始まるフォルダは生成物ではないので触れない */
+    if (entry.name.startsWith(".")) continue;
     if (!aliveVariants.has(entry.name)) {
       console.log(`  ※ ${entry.name}/ は今の profiles.js に対応していません。`);
       console.log(`     URL を変えたあとの古いフォルダなら、削除してからデプロイしてください。`);
