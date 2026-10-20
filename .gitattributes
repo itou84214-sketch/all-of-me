@@ -1,0 +1,9 @@
+# 改行コードを LF にそろえます。
+# これが無いと Windows で「LF will be replaced by CRLF」という警告が毎回出ます。
+* text=auto eol=lf
+
+# 画像は中身をいじらない
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

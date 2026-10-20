@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latte Art Breaker</title>
+<meta name="description" content="きれいに描けたラテアートを、指でかき混ぜて崩せるページ。模様は画像ではなく、ミルクを注ぐ動きを数式にして描いています。自分で描いた一杯を投稿して、みんなの机に並べることもできます。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://dcebidtk8d28l.cloudfront.net/portfolio/r-8135514a6cf6e176/works/latte-art-breaker/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Latte Art Breaker">
+<meta property="og:description" content="きれいに描けたラテアートを、指でかき混ぜて崩せるページ。模様は画像ではなく、ミルクを注ぐ動きを数式にして描いています。自分で描いた一杯を投稿して、みんなの机に並べることもできます。">
+<meta property="og:url" content="https://dcebidtk8d28l.cloudfront.net/portfolio/r-8135514a6cf6e176/works/latte-art-breaker/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+
+<!-- 端末のダーク/ライト設定に追従します。ヘッダーのボタンで手動切り替えも可 -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15141a" media="(prefers-color-scheme: dark)">
+
+<!-- ファビコン。画像ファイルを使わず、その場で描いています -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315141a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23b0442a' stroke-width='2.5'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<!-- 保存済みの配色を、描画される前に当てます（切り替え時に白く光るのを防ぐため） -->
+<script>
+try {
+  var t = localStorage.getItem("theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Latte Art Breaker","description":"きれいに描けたラテアートを、指でかき混ぜて崩せるページ。模様は画像ではなく、ミルクを注ぐ動きを数式にして描いています。自分で描いた一杯を投稿して、みんなの机に並べることもできます。","dateCreated":"2026","keywords":"JavaScript, WebGL2, GLSL, AWS Lambda, DynamoDB, HTML, CSS, Python","author":{"@type":"Person","name":""},"url":"https://dcebidtk8d28l.cloudfront.net/latte-art/"}</script>
+<script src="../../assets/main.js" defer></script>
+</head>
+<body class="" id="top">
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../../">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">（未入力）</span>
+    </a>
+
+    <nav class="nav" id="globalNav" aria-label="メインナビゲーション" data-nav>
+      <ul class="nav__list">
+        <li><a class="nav__link" href="../../#works" aria-current="page">Works</a></li>
+        <li><a class="nav__link" href="../../#about">About</a></li>
+        <li><a class="nav__link" href="../../#skills">Skills</a></li>
+        <li><a class="nav__link" href="../../#development">Development</a></li>
+        <li><a class="nav__link" href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <button class="theme-toggle" type="button" data-theme-toggle
+              aria-label="配色を切り替える" title="配色を切り替える">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+          <circle class="theme-toggle__sun" cx="10" cy="10" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <g class="theme-toggle__rays" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M10 1.6v2.2M10 16.2v2.2M18.4 10h-2.2M3.8 10H1.6M15.9 4.1l-1.6 1.6M5.7 14.3l-1.6 1.6M15.9 15.9l-1.6-1.6M5.7 5.7L4.1 4.1"/>
+          </g>
+          <path class="theme-toggle__moon" d="M14.6 12.4A5.6 5.6 0 0 1 7.6 5.4a5.8 5.8 0 1 0 7 7z" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <button class="nav-toggle" type="button"
+              aria-expanded="false" aria-controls="globalNav" data-nav-toggle>
+        <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+        <span class="u-visually-hidden">メニューを開く</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="detail">
+  <div class="shell">
+
+    <p class="detail__back">
+      <a class="backlink" href="../../#works"><span aria-hidden="true">←</span> Works へ戻る</a>
+    </p>
+
+    <header class="detail__head">
+      <p class="detail__meta">
+        <span class="detail__category">Web App / WebGL + Serverless</span>
+        <span class="detail__year">2026</span>
+      </p>
+
+      <h1 class="detail__title">
+        Latte Art Breaker<span class="detail__title-ja">こわしていい</span>
+      </h1>
+
+      <p class="detail__lede">崩すために、まず「崩れるラテアート」をつくる必要がありました。</p>
+
+      <ul class="tags tags--lg">
+        <li class="tag">JavaScript</li>
+        <li class="tag">WebGL2</li>
+        <li class="tag">GLSL</li>
+        <li class="tag">AWS Lambda</li>
+        <li class="tag">DynamoDB</li>
+        <li class="tag">HTML</li>
+        <li class="tag">CSS</li>
+        <li class="tag">Python</li>
+      </ul>
+
+      <p class="detail__actions">
+      <a class="btn btn--primary" href="https://dcebidtk8d28l.cloudfront.net/latte-art/" target="_blank" rel="noopener">サイトを見る<span class="btn__arrow" aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://github.com/itou84214-sketch/latte-art-breaker" target="_blank" rel="noopener">GitHub<span class="btn__arrow" aria-hidden="true">↗</span></a>
+      </p>
+    </header>
+
+    <figure class="detail__hero">
+      <div class="thumb thumb--hero"><svg class="thumb__art" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+    <circle cx="200" cy="150" r="106" fill="currentColor" opacity=".06"/>
+    <circle cx="200" cy="150" r="88" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/>
+    <g fill="currentColor">
+      <path d="M200 72c14 24 20 44 20 62s-6 36-20 54c-14-18-20-36-20-54s6-38 20-62z" opacity=".5"/>
+      <path d="M200 116c20 18 29 33 29 47s-9 27-29 43c-20-16-29-29-29-43s9-29 29-47z" opacity=".38"/>
+      <path d="M200 160c24 14 35 25 35 35s-11 21-35 33c-24-12-35-23-35-33s11-21 35-35z" opacity=".26"/>
+    </g>
+    <path d="M200 204v30" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/></svg></div>
+      <figcaption class="detail__caption">図案はこのページのために描いたものです。実際の画面は「サイトを見る」から確認できます。</figcaption>
+    </figure>
+
+  <section class="detail__block" id="overview" aria-labelledby="h-overview">
+    <h2 class="detail__h2" id="h-overview">
+      <span class="detail__h2-en">Overview</span>
+      <span class="detail__h2-ja">概要</span>
+    </h2>
+    <p class="detail__p">画面いっぱいのカップに注がれたラテアートを、指でなぞると本物のミルクのように 混ざって崩れます。模様は画像ではなく、ミルクを注ぐ動きを数式にして描いています。まっさらなカップに自分で描くこともでき、描いた一杯は投稿して 「みんなの机」に並べられます。描画まわりはライブラリを使わず、素の HTML / CSS / JavaScript と WebGL2 だけ。投稿の置き場は Lambda と DynamoDB をそれぞれ 1 つだけ使っています。</p>
+  </section>
+
+  <section class="detail__block" id="why" aria-labelledby="h-why">
+    <h2 class="detail__h2" id="h-why">
+      <span class="detail__h2-en">Why I made it</span>
+      <span class="detail__h2-ja">つくった理由</span>
+    </h2>
+    <p class="detail__p">ラテアートは、完成した瞬間がいちばんきれいで、飲めば必ず崩れます。その「崩していい」感じを、罪悪感なく何度でも味わえる場所をつくりたいと思いました。</p>
+    <p class="detail__p">同時に、技術的な興味もありました。ラテアート画像を貼って歪ませるだけなら簡単ですが、それだと崩したときに「絵が伸びている」だけになります。本物のように混ざるには、模様そのものが液体として存在している必要があります。そこをごまかさずにつくれるか試したかった、というのが実際の動機です。</p>
+    <p class="detail__p">あとから投稿機能を足したのは、自分で描いた一杯を人に見せられないのがもったいなかったからです。ただ、人の投稿が並ぶ場所をつくるなら、荒らしと費用が自分に跳ね返ってきます。「個人で持てる範囲に収める」ことまで含めて設計してみたかった、というのもあります。</p>
+  </section>
+
+  <section class="detail__block" id="features" aria-labelledby="h-features">
+    <h2 class="detail__h2" id="h-features">
+      <span class="detail__h2-en">Features</span>
+      <span class="detail__h2-ja">しくみと機能</span>
+    </h2>
+    <ul class="features">
+      <li class="feature-item">
+        <h3 class="feature-item__title">画像を使わないラテアート</h3>
+        <p class="feature-item__body">模様は距離関数で描いています。本物のラテアートは、ピッチャーを振るたびに置かれた 泡の弧が次の弧に覆われ、外側だけが残って層になります。その構造をそのまま lune()（三日月ひとつ）として実装し、根元から先端へ積み上げて リーフをつくりました。同じ 2 点を通る 2 本の円弧で挟むので、葉先が必ず尖ります。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">指でかき混ぜられる流体</h3>
+        <p class="feature-item__body">Jos Stam の Stable Fluids を GPU に載せています。速度の移流 → 発散の計算 → 圧力をヤコビ法で 24 回反復 → 圧力勾配を引く → ミルク濃度の移流、という順で毎フレーム解いています。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">自分で注いで描けるカップ</h3>
+        <p class="feature-item__body">ページ下部のカップは、指に注ぎ口を繋いだ流体ストロークです。指のまわりの液を押しのけ、進行方向へ引きずり、そこへ新しいミルクを置く、という 3 段階を毎フレーム繰り返しています。消しゴムは同じシェーダを符号反転で走らせているだけです。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">触っていないときは計算しない</h3>
+        <p class="feature-item__body">指を離すと約 1.6 秒で流れを収束させ、そのあとは計算自体を止めます。さらに IntersectionObserver で、画面外のカップは描画も止めています。カップが複数並んでいてもファンが回りっぱなしにならないようにするためです。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">手描きの絵を「型」に焼いて注ぐ</h3>
+        <p class="feature-item__body">紙に描いた絵を 768×768 の白黒 PNG に変換すると、そのまま杯の模様になります。変換は Python（大津の二値化で絵と紙を分け、余白を捨て、カップの直径の 86% に収まるよう置き直す）。同じ手順をブラウザ側にも移植してあるので、訪れた人は手持ちの画像をカップへドラッグするだけで注げます。画像はどこにも送信せず、ブラウザの中だけで処理しています。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">みんなの机（投稿ギャラリー）</h3>
+        <p class="feature-item__body">描いた一杯を投稿すると、1 枚板の机の上をカップが右から左へ流れていきます。流れている最中でも、なぞればその場で崩れます。ブラウザが同時に持てる WebGL は 8〜16 個ほどなので、投稿が何百件になっても破綻しないよう、席の数を画面幅から決め打ちし、左端から出ていった席に次の作品を注ぎ直して使い回しています。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">常時動くサーバーを持たない構成</h3>
+        <p class="feature-item__body">投稿・一覧・いいねは Lambda の Function URL ひとつが受け、保存先は DynamoDB のテーブル 1 つだけ（投稿も、いいねの数も、連投よけの札も同じ所）。API Gateway も、常時起動のサーバーも使っていません。誰も遊ばない月の料金は 0 円です。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">名前を預からない設計</h3>
+        <p class="feature-item__body">投稿に紐づくのは絵と日付だけで、名前やメールを受け取る口を作っていません。そのぶん「自分の投稿を消す」をどう実現するかが問題になるので、投稿時にサーバーが取り消し用の合言葉を 1 回だけ返し、サーバー側にはハッシュに潰した形でしか残していません。札を持っている端末だけが消せます。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">荒らしと請求が跳ねない上限</h3>
+        <p class="feature-item__body">同じ相手からは 20 秒に 1 回まで、画像は 12 万字を超えたら断る、先頭が PNG の data URL でなければ断る、365 日経った投稿は自動で消える。費用は Lambda の同時実行を 5 に制限して頭打ちにしました。投稿者の IP はそのまま保存せず、連投判定のためだけに SHA-256 で潰して短期間だけ持ちます。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">画面の形で作りを入れ替える</h3>
+        <p class="feature-item__body">横に長い画面ではカップを全画面にして文章を重ね、それ以外では縦に積んで重ねません。重ねるのをやめたのは、文字が読めないことに加えて、全画面の canvas が touch-action: none を持つと指で上下になぞってもページが動かなくなるためです。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">動かない環境で黒い画面を出さない</h3>
+        <p class="feature-item__body">WebGL2 と EXT_color_buffer_float が必要です。使えない環境では真っ黒にせず、理由を書いたメッセージを表示するようにしました。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="detail__block" id="stack" aria-labelledby="h-stack">
+    <h2 class="detail__h2" id="h-stack">
+      <span class="detail__h2-en">Tech Stack</span>
+      <span class="detail__h2-ja">技術構成</span>
+    </h2>
+    <dl class="stack">
+      <div class="stack__row">
+        <dt class="stack__label">描画</dt>
+        <dd class="stack__value">WebGL2 / GLSL（フラグメントシェーダ）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">模様</dt>
+        <dd class="stack__value">符号付き距離関数（lune / rosetta / heart）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">流体</dt>
+        <dd class="stack__value">Stable Fluids（移流・圧力投影・ヤコビ法 24 反復）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">UI</dt>
+        <dd class="stack__value">素の HTML / CSS / JavaScript</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">型の変換</dt>
+        <dd class="stack__value">Python（大津の二値化）＋ 同じ処理のブラウザ移植</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">サーバー</dt>
+        <dd class="stack__value">AWS Lambda（Function URL・API Gateway なし）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">保存</dt>
+        <dd class="stack__value">DynamoDB 1 テーブル（GSI で新着順・TTL で自動削除）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">配信</dt>
+        <dd class="stack__value">S3 + CloudFront</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">ライブラリ</dt>
+        <dd class="stack__value">なし（外部読み込みは Google Fonts のみ）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">最適化</dt>
+        <dd class="stack__value">IntersectionObserver / 収束後の計算停止 / マスクの事前焼き込み / 席の使い回し</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="detail__block" id="challenges" aria-labelledby="h-challenges">
+    <h2 class="detail__h2" id="h-challenges">
+      <span class="detail__h2-en">Challenges</span>
+      <span class="detail__h2-ja">つまずいたところ</span>
+    </h2>
+    <ol class="challenges">
+      <li class="challenge">
+        <h3 class="challenge__title">カップが数秒で真っ白になった</h3>
+        <p class="challenge__body">最初は圧力投影の工程を省いていました。すると流れが非圧縮になっておらず、白い部分の面積がフレームごとに増えて、数秒でカップが真っ白に潰れました。発散を打ち消す圧力を解いて勾配を引く工程を入れたところ、面積が保たれるようになりました。省略できる工程ではなかった、というのが結論です。</p>
+      </li>
+      <li class="challenge">
+        <h3 class="challenge__title">模様がぼやけて消えていった</h3>
+        <p class="challenge__body">はじめは「元絵のどこを参照するか」という座標を運ぶ方式で実装しました。しかし座標を移流させると、双線形補間の数値拡散で座標が平均値へ縮んでいき、模様が中心に吸い込まれるように消えました。運ぶものを座標ではなくミルクの濃度に変えたところ解決しました。</p>
+      </li>
+      <li class="challenge">
+        <h3 class="challenge__title">指を速く動かすと発散した</h3>
+        <p class="challenge__body">指の力を毎フレーム速度場に足し込んでいたため、速く動かすと値が発散して画面が壊れました。足し込むのではなく、ポインタの速度へ mix() で寄せる方式に変えて安定しました。</p>
+      </li>
+      <li class="challenge">
+        <h3 class="challenge__title">模様の計算が重かった</h3>
+        <p class="challenge__body">距離関数を毎フレーム評価すると、模様を複雑にするほど重くなります。注ぎ直したときに一度だけテクスチャへ焼き込む方式にしたので、関数をどれだけ複雑にしても実行時の負荷は変わらなくなりました。</p>
+      </li>
+      <li class="challenge">
+        <h3 class="challenge__title">描き込んだ絵ほど投稿できなかった</h3>
+        <p class="challenge__body">投稿すると、丁寧に描いた一杯ほどサーバーに弾かれました。原因は canvas の toDataURL で、絵は赤＝緑＝青で透明も使っていないのに、常に 4 色ぶんを書き出していたためです。実測で、びっしり描いた絵が 24,634 字、それを崩した絵が 87,338 字になり、上限の 6 万字を超えていました。白黒 1 色ぶんの PNG を自分で組む関数に差し替えたところ、見た目は変えないまま容量が収まりました。</p>
+      </li>
+      <li class="challenge">
+        <h3 class="challenge__title">同じ条件を 2 か所に書いて破綻した</h3>
+        <p class="challenge__body">全画面のカップに切り替える条件を、JavaScript 側は「幅 900px 以上かつ横長」、CSS 側は「幅 820px 以下」で別々に書いていました。その隙間にあたる画面（幅はあるが縦長の PC ウィンドウ、たとえば 950×890）はどちらの条件にも入らず、全画面のカップの上に文字が乗ったままになっていました。CSS 側を JavaScript の条件のちょうど裏返しに揃えて直しました。同じ判断を 2 か所に書くと必ずずれる、というのが残った教訓です。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="detail__block" id="learned" aria-labelledby="h-learned">
+    <h2 class="detail__h2" id="h-learned">
+      <span class="detail__h2-en">What I learned</span>
+      <span class="detail__h2-ja">学んだこと</span>
+    </h2>
+    <p class="detail__p">見た目の問題だと思っていたものが、実は物理の工程を飛ばしたせいだった、ということが何度もありました。「白くなる」「消える」「壊れる」は、それぞれ別の原因で、症状から逆に辿れるようになりました。</p>
+    <p class="detail__p">AI に「白くなるので直して」と言っても直りません。「面積が単調増加している」「補間で値が平均へ寄っている」と言語化できて初めて、圧力投影という答えが出てきます。何が起きているかを自分で観察して言葉にする工程は、AI を使っても短縮できませんでした。</p>
+    <p class="detail__p">性能は、速くする前に「動かさない」ことのほうが効くと分かりました。収束後に計算を止める、画面外を描かない、という 2 つで体感がいちばん変わりました。</p>
+    <p class="detail__p">人の投稿を受け付ける場所をつくると、考えることが一気に増えました。荒らされたら、請求が跳ねたら、他人の投稿を消されたら。機能を足すより、上限を決めるほうに時間がかかっています。名前を預からないと決めたぶん「自分の投稿を消す」が難しくなり、取り消し札をハッシュで持つ形に行き着きました。やりたいことを 1 つ決めると、その代償がどこかに出る、という感覚が分かってきました。</p>
+    <p class="detail__p">常時動くサーバーを持たなくても、投稿と一覧といいねは成り立つと分かりました。Lambda と DynamoDB を 1 つずつ、同時実行の上限を 5 に決めるだけで、誰も来ない月は 0 円、来すぎた月も待たされるだけ、という状態にできます。個人で持ち続けられる範囲に収めることも設計のうちだと考えるようになりました。</p>
+  </section>
+
+    <nav class="detail__foot" aria-label="ページ内の移動">
+      <a class="backlink" href="../../#works"><span aria-hidden="true">←</span> ほかの作品を見る</a>
+      <a class="backlink" href="../../#contact">連絡する <span aria-hidden="true">→</span></a>
+    </nav>
+
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">（未入力）</p>
+    <p class="site-footer__note">Web Developer / Creator</p>
+    <p class="site-footer__copy">&copy; 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>

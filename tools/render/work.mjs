@@ -1,0 +1,153 @@
+/* ============================================================
+   作品の詳細ページ（works/<slug>/index.html）の中身
+   ------------------------------------------------------------
+   「何をつくったか」だけでなく
+   「なぜつくったか」「何につまずいて、どう解けたか」を
+   順番に読めるようにしています。
+   ============================================================ */
+import { esc, escAttr, each, thumbSvg } from "./layout.mjs";
+
+/* 見出し付きのブロック。中身が空なら、そのブロックごと出しません */
+function block(id, en, ja, inner) {
+  if (!inner || !inner.trim()) return "";
+  return `
+  <section class="detail__block" id="${escAttr(id)}" aria-labelledby="h-${escAttr(id)}">
+    <h2 class="detail__h2" id="h-${escAttr(id)}">
+      <span class="detail__h2-en">${esc(en)}</span>
+      <span class="detail__h2-ja">${esc(ja)}</span>
+    </h2>
+${inner}
+  </section>`;
+}
+
+export function workPage(site, work, { thumbImage }) {
+  const d = work.detail;
+
+  const media = thumbImage
+    ? `<img class="thumb__img" src="${escAttr(thumbImage)}" alt="${escAttr(work.title + " のスクリーンショット")}" width="1200" height="900" decoding="async">`
+    : thumbSvg(work.thumb);
+
+  /* 外部リンク。データに書かれていないものはボタンごと出しません */
+  const links = [
+    work.live && `      <a class="btn btn--primary" href="${escAttr(work.live)}" target="_blank" rel="noopener">サイトを見る<span class="btn__arrow" aria-hidden="true">↗</span></a>`,
+    work.github && `      <a class="btn" href="${escAttr(work.github)}" target="_blank" rel="noopener">GitHub<span class="btn__arrow" aria-hidden="true">↗</span></a>`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const content = `
+<article class="detail">
+  <div class="shell">
+
+    <p class="detail__back">
+      <a class="backlink" href="../../#works"><span aria-hidden="true">←</span> Works へ戻る</a>
+    </p>
+
+    <header class="detail__head">
+      <p class="detail__meta">
+        <span class="detail__category">${esc(work.category)}</span>
+        <span class="detail__year">${esc(work.year)}</span>
+      </p>
+
+      <h1 class="detail__title">
+        ${esc(work.title)}${work.titleJa ? `<span class="detail__title-ja">${esc(work.titleJa)}</span>` : ""}
+      </h1>
+
+      <p class="detail__lede">${esc(d.lede || work.summary)}</p>
+
+      <ul class="tags tags--lg">
+${each(work.tech, (t) => `        <li class="tag">${esc(t)}</li>`)}
+      </ul>
+
+${links ? `      <p class="detail__actions">\n${links}\n      </p>` : ""}
+    </header>
+
+    <figure class="detail__hero">
+      <div class="thumb thumb--hero">${media}</div>
+${thumbImage ? "" : `      <figcaption class="detail__caption">図案はこのページのために描いたものです。実際の画面は「サイトを見る」から確認できます。</figcaption>`}
+    </figure>
+${block("overview", "Overview", "概要", `    <p class="detail__p">${esc(d.overview)}</p>`)}
+${block(
+  "why",
+  "Why I made it",
+  "つくった理由",
+  each(d.why, (p) => `    <p class="detail__p">${esc(p)}</p>`)
+)}
+${block(
+  "features",
+  "Features",
+  "しくみと機能",
+  `    <ul class="features">
+${each(
+  d.features,
+  (f) => `      <li class="feature-item">
+        <h3 class="feature-item__title">${esc(f.title)}</h3>
+        <p class="feature-item__body">${esc(f.body)}</p>
+      </li>`
+)}
+    </ul>`
+)}
+${block(
+  "stack",
+  "Tech Stack",
+  "技術構成",
+  `    <dl class="stack">
+${each(
+  d.stack,
+  (s) => `      <div class="stack__row">
+        <dt class="stack__label">${esc(s.label)}</dt>
+        <dd class="stack__value">${esc(s.value)}</dd>
+      </div>`
+)}
+    </dl>`
+)}
+${block(
+  "challenges",
+  "Challenges",
+  "つまずいたところ",
+  `    <ol class="challenges">
+${each(
+  d.challenges,
+  (c) => `      <li class="challenge">
+        <h3 class="challenge__title">${esc(c.title)}</h3>
+        <p class="challenge__body">${esc(c.body)}</p>
+      </li>`
+)}
+    </ol>`
+)}
+${block(
+  "learned",
+  "What I learned",
+  "学んだこと",
+  each(d.learned, (p) => `    <p class="detail__p">${esc(p)}</p>`)
+)}
+
+    <nav class="detail__foot" aria-label="ページ内の移動">
+      <a class="backlink" href="../../#works"><span aria-hidden="true">←</span> ほかの作品を見る</a>
+      <a class="backlink" href="../../#contact">連絡する <span aria-hidden="true">→</span></a>
+    </nav>
+
+  </div>
+</article>
+`;
+
+  /* 検索エンジン向けの構造化データ。作品を CreativeWork として説明します */
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: work.title,
+    description: work.summary,
+    dateCreated: String(work.year),
+    keywords: work.tech.join(", "),
+    author: { "@type": "Person", name: site.name },
+    ...(work.live ? { url: work.live } : {}),
+  };
+
+  return {
+    content,
+    head: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+    /* 名前が未入力のうちは、末尾が " — " で終わる変なタイトルにしません */
+    title: site.nameLatin ? `${work.title} — ${site.nameLatin}` : work.title,
+    description: work.summary,
+  };
+}
