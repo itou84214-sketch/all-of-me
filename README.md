@@ -168,12 +168,22 @@ HTML を手で書き足す必要はありません。`year` の新しい順に�
 python tools/make-thumb.py "画像のパス" 作品のslug
 ```
 
-パスは手で打たなくて構いません。**画像をターミナルの上にドラッグすると、
-そのファイルのパスが貼り付けられます。**
+パスは手で打たなくて構いません。**エクスプローラーで画像を
+`Shift` を押しながら右クリック → 「パスのコピー」** を選ぶと、
+引用符が付いた状態でコピーされます。それを貼り付けてください。
 
 ```powershell
-python tools/make-thumb.py "C:/Users/itou8/Pictures/channel.png" yuru-asa-cafe
+python tools/make-thumb.py "C:\Users\itou8\Pictures\channel.png" yuru-asa-cafe
 ```
+
+> ⚠ **引用符を開いたまま Enter を押さないでください。**
+> `python tools/make-thumb.py "` のように `"` が閉じていない状態で Enter を押すと、
+> PowerShell が「続きを待つ」状態になり、`>>` が出たまま戻れなくなります。
+> そうなったら `Ctrl` + `C` で抜けてください。
+>
+> また、ターミナルへのドラッグ＆ドロップは `& 'パス'` という形で
+> 貼り付けられるため、このコマンドには使えません。
+> （`&` は「これを実行せよ」という意味の記号です）
 
 そのあと `node tools/build.mjs` を実行すれば、ページに反映されます。
 
