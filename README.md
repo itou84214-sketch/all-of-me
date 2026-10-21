@@ -89,6 +89,7 @@ portfolio/
 ├── tools/
 │   ├── build.mjs        組み立てスクリプト（node tools/build.mjs）
 │   ├── preview.ps1      ローカル確認用の簡易サーバー
+│   ├── make-thumb.py    サムネイル画像を正しい比率に整える
 │   ├── cloudfront-dir-index.js   CloudFront に登録してある関数の控え
 │   └── render/
 │       ├── layout.mjs   ページの外枠（head / ヘッダー / フッター）
@@ -160,11 +161,44 @@ HTML を手で書き足す必要はありません。`year` の新しい順に�
 
 ### サムネイル画像
 
-`assets/thumbs/<slug>.jpg`（`.webp` `.png` も可）を置くと、自動でそちらが使われます。
-置いていない間は、コードで描いた図案（`thumb` で選んだもの）が表示されます。
-**画像が無くても崩れません。** 壊れた画像アイコンも出ません。
+**スクリプトに渡すのがいちばん簡単です。** どんな大きさの画像でも、
+サイトに合う比率（1600 x 881）に整えて、正しい場所に保存してくれます。
 
-推奨サイズは横 1200px 前後、比率 4:3 です。
+```powershell
+python tools/make-thumb.py "画像のパス" 作品のslug
+```
+
+パスは手で打たなくて構いません。**画像をターミナルの上にドラッグすると、
+そのファイルのパスが貼り付けられます。**
+
+```powershell
+python tools/make-thumb.py "C:/Users/itou8/Pictures/channel.png" yuru-asa-cafe
+```
+
+そのあと `node tools/build.mjs` を実行すれば、ページに反映されます。
+
+**端が切れるのが嫌なとき**は `--mode contain` を付けてください。
+切らずに全体を収めて、余った所を画像の隅の色で埋めます。
+
+```powershell
+python tools/make-thumb.py "画像のパス" yuru-asa-cafe --mode contain
+```
+
+背景色を自分で決めたいときは `--bg "#111111"` のように足します。
+
+#### 手で置く場合
+
+`assets/thumbs/<slug>.jpg`（`.webp` `.png` `.jpeg` も可）に置けば認識されます。
+そのときは **1600 x 881**（比率 1.816）にそろえてください。
+ずれているとビルドが知らせます。
+
+```
+※ yuru-asa-cafe の画像（1920×1080・比率 1.778）は
+   assets/style.css の --thumb-ratio（1.816）と違います。
+```
+
+画像を置かない間は、コードで描いた図案（`thumb` で選んだもの）が表示されます。
+**画像が無くても崩れません。** 壊れた画像アイコンも出ません。
 
 ### 作品を削除したとき
 
