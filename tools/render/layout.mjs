@@ -38,44 +38,62 @@ export const each = (arr, fn) => (arr || []).map(fn).join("\n");
 const THUMBS = {
   /* ラテアート風。カップの円と、重なった葉のかたち */
   latte: `
-    <circle cx="200" cy="150" r="106" fill="currentColor" opacity=".06"/>
-    <circle cx="200" cy="150" r="88" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/>
+    <circle cx="200" cy="110" r="92" fill="currentColor" opacity=".06"/>
+    <circle cx="200" cy="110" r="76" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/>
     <g fill="currentColor">
-      <path d="M200 72c14 24 20 44 20 62s-6 36-20 54c-14-18-20-36-20-54s6-38 20-62z" opacity=".5"/>
-      <path d="M200 116c20 18 29 33 29 47s-9 27-29 43c-20-16-29-29-29-43s9-29 29-47z" opacity=".38"/>
-      <path d="M200 160c24 14 35 25 35 35s-11 21-35 33c-24-12-35-23-35-33s11-21 35-35z" opacity=".26"/>
+      <path d="M200 44c12 20 17 37 17 52s-5 31-17 46c-12-15-17-31-17-46s5-32 17-52z" opacity=".5"/>
+      <path d="M200 82c17 15 25 28 25 40s-8 23-25 36c-17-13-25-24-25-36s8-25 25-40z" opacity=".36"/>
+      <path d="M200 118c20 12 30 21 30 30s-10 18-30 28c-20-10-30-19-30-28s10-18 30-30z" opacity=".24"/>
     </g>
-    <path d="M200 204v30" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/>`,
+    <path d="M200 152v30" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/>`,
 
   /* グリッド。レイアウト・サイト系の作品向け */
   grid: `
     <g fill="none" stroke="currentColor" opacity=".28">
-      <rect x="72" y="52" width="256" height="196"/>
-      <path d="M72 104h256M72 168h256M168 52v196"/>
+      <rect x="72" y="36" width="256" height="148"/>
+      <path d="M72 76h256M72 136h256M168 36v148"/>
     </g>
-    <rect x="84" y="64" width="72" height="28" fill="currentColor" opacity=".45"/>
-    <rect x="180" y="116" width="136" height="10" fill="currentColor" opacity=".3"/>
-    <rect x="180" y="134" width="96" height="10" fill="currentColor" opacity=".2"/>`,
+    <rect x="84" y="46" width="72" height="22" fill="currentColor" opacity=".45"/>
+    <rect x="180" y="86" width="136" height="9" fill="currentColor" opacity=".3"/>
+    <rect x="180" y="104" width="96" height="9" fill="currentColor" opacity=".2"/>`,
 
   /* 波。アニメーション・インタラクション系向け */
   wave: `
     <g fill="none" stroke="currentColor">
-      <path d="M56 150q36-46 72 0t72 0 72 0 72 0" opacity=".3"/>
-      <path d="M56 170q36-56 72 0t72 0 72 0 72 0" opacity=".5"/>
-      <path d="M56 190q36-46 72 0t72 0 72 0 72 0" opacity=".2"/>
+      <path d="M56 92q36-34 72 0t72 0 72 0 72 0" opacity=".3"/>
+      <path d="M56 110q36-42 72 0t72 0 72 0 72 0" opacity=".5"/>
+      <path d="M56 128q36-34 72 0t72 0 72 0 72 0" opacity=".2"/>
     </g>`,
 
   /* 文字。読みもの・テキスト中心の作品向け */
   type: `
-    <text x="200" y="184" text-anchor="middle" font-family="Georgia, serif"
-          font-size="128" fill="currentColor" opacity=".25">Aa</text>
-    <path d="M92 210h216" fill="none" stroke="currentColor" opacity=".3"/>`,
+    <text x="200" y="144" text-anchor="middle" font-family="Georgia, serif"
+          font-size="98" fill="currentColor" opacity=".25">Aa</text>
+    <path d="M100 166h200" fill="none" stroke="currentColor" opacity=".3"/>`,
+
+  /* 工程。自動化・パイプライン系の作品向け。
+     ひとつ押すと、あとが順につながって流れていく形 */
+  flow: `
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="46" y="88" width="76" height="44" rx="3" opacity=".4"/>
+      <rect x="162" y="88" width="76" height="44" rx="3" opacity=".4"/>
+      <rect x="278" y="88" width="76" height="44" rx="3" opacity=".4"/>
+      <path d="M122 110h40M238 110h40" opacity=".45"/>
+      <path d="M156 104l6 6-6 6M272 104l6 6-6 6" opacity=".45"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="84" cy="52" r="8" opacity=".55"/>
+      <rect x="70" y="104" width="28" height="4" rx="2" opacity=".4"/>
+      <rect x="186" y="104" width="28" height="4" rx="2" opacity=".3"/>
+      <rect x="302" y="104" width="28" height="4" rx="2" opacity=".3"/>
+    </g>
+    <path d="M84 60v24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"/>`,
 };
 
 /* サムネイルの図案を 1 枚の SVG にして返す */
 export function thumbSvg(kind) {
   const art = THUMBS[kind] || THUMBS.grid;
-  return `<svg class="thumb__art" viewBox="0 0 400 300" aria-hidden="true" focusable="false">${art}</svg>`;
+  return `<svg class="thumb__art" viewBox="0 0 400 220" aria-hidden="true" focusable="false">${art}</svg>`;
 }
 
 /* ============================================================

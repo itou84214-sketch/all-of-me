@@ -7,6 +7,14 @@
    ============================================================ */
 import { esc, escAttr, each, thumbSvg } from "./layout.mjs";
 
+/* 中身のある配列のときだけ、入れ物（<ul> や <ol>）ごと作ります。
+   データが空のときに空の入れ物だけが残ると、
+   CSS の枠線や区切り線が何も無い所に引かれてしまうためです。 */
+function wrap(open, close, arr, fn) {
+  if (!arr || !arr.length) return "";
+  return `${open}\n${arr.map(fn).join("\n")}\n${close}`;
+}
+
 /* 見出し付きのブロック。中身が空なら、そのブロックごと出しません */
 function block(id, en, ja, inner) {
   if (!inner || !inner.trim()) return "";
@@ -58,9 +66,8 @@ export function workPage(site, work, { thumbImage, thumbSize }) {
 
       <p class="detail__lede">${esc(d.lede || work.summary)}</p>
 
-      <ul class="tags tags--lg">
-${each(work.tech, (t) => `        <li class="tag">${esc(t)}</li>`)}
-      </ul>
+${wrap('      <ul class="tags tags--lg">', "      </ul>", work.tech,
+        (t) => `        <li class="tag">${esc(t)}</li>`)}
 
 ${links ? `      <p class="detail__actions">\n${links}\n      </p>` : ""}
     </header>
@@ -69,7 +76,7 @@ ${links ? `      <p class="detail__actions">\n${links}\n      </p>` : ""}
       <div class="thumb thumb--hero">${media}</div>
 ${thumbImage ? "" : `      <figcaption class="detail__caption">図案はこのページのために描いたものです。実際の画面は「サイトを見る」から確認できます。</figcaption>`}
     </figure>
-${block("overview", "Overview", "概要", `    <p class="detail__p">${esc(d.overview)}</p>`)}
+${block("overview", "Overview", "概要", d.overview ? `    <p class="detail__p">${esc(d.overview)}</p>` : "")}
 ${block(
   "why",
   "Why I made it",
@@ -80,43 +87,31 @@ ${block(
   "features",
   "Features",
   "しくみと機能",
-  `    <ul class="features">
-${each(
-  d.features,
-  (f) => `      <li class="feature-item">
+  wrap('    <ul class="features">', "    </ul>", d.features,
+    (f) => `      <li class="feature-item">
         <h3 class="feature-item__title">${esc(f.title)}</h3>
         <p class="feature-item__body">${esc(f.body)}</p>
-      </li>`
-)}
-    </ul>`
+      </li>`)
 )}
 ${block(
   "stack",
   "Tech Stack",
   "技術構成",
-  `    <dl class="stack">
-${each(
-  d.stack,
-  (s) => `      <div class="stack__row">
+  wrap('    <dl class="stack">', "    </dl>", d.stack,
+    (s) => `      <div class="stack__row">
         <dt class="stack__label">${esc(s.label)}</dt>
         <dd class="stack__value">${esc(s.value)}</dd>
-      </div>`
-)}
-    </dl>`
+      </div>`)
 )}
 ${block(
   "challenges",
   "Challenges",
   "つまずいたところ",
-  `    <ol class="challenges">
-${each(
-  d.challenges,
-  (c) => `      <li class="challenge">
+  wrap('    <ol class="challenges">', "    </ol>", d.challenges,
+    (c) => `      <li class="challenge">
         <h3 class="challenge__title">${esc(c.title)}</h3>
         <p class="challenge__body">${esc(c.body)}</p>
-      </li>`
-)}
-    </ol>`
+      </li>`)
 )}
 ${block(
   "learned",
