@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ゆる朝カフェのすみっこ — HINAMI ITO</title>
-<meta name="description" content="自分で運営している YouTube チャンネル。動画の編集、多言語のタイトルと概要欄、X への投稿までを、ボタンひとつでまとめて実行する仕組みを作って回しています。">
+<meta name="description" content="自分で運営している作業用 BGM チャンネル。動画の編集から、タイトルと概要欄の生成、16 言語への翻訳、YouTube への投稿予約、X への告知までを、食べものの名前を 1 つ渡すだけでまとめて実行します。">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://dcebidtk8d28l.cloudfront.net/portfolio/r-8135514a6cf6e176/works/yuru-asa-cafe/">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="ゆる朝カフェのすみっこ — HINAMI ITO">
-<meta property="og:description" content="自分で運営している YouTube チャンネル。動画の編集、多言語のタイトルと概要欄、X への投稿までを、ボタンひとつでまとめて実行する仕組みを作って回しています。">
+<meta property="og:description" content="自分で運営している作業用 BGM チャンネル。動画の編集から、タイトルと概要欄の生成、16 言語への翻訳、YouTube への投稿予約、X への告知までを、食べものの名前を 1 つ渡すだけでまとめて実行します。">
 <meta property="og:url" content="https://dcebidtk8d28l.cloudfront.net/portfolio/r-8135514a6cf6e176/works/yuru-asa-cafe/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
@@ -35,7 +35,7 @@ try {
   if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
 } catch (e) {}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ゆる朝カフェのすみっこ","description":"自分で運営している YouTube チャンネル。動画の編集、多言語のタイトルと概要欄、X への投稿までを、ボタンひとつでまとめて実行する仕組みを作って回しています。","dateCreated":"2026","keywords":"Claude Code","author":{"@type":"Person","name":"伊藤　日菜美"},"url":"https://www.youtube.com/@%E3%82%86%E3%82%8B%E6%9C%9D%E3%82%AB%E3%83%95%E3%82%A7%E3%81%AE%E3%81%99%E3%81%BF%E3%81%A3%E3%81%93"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ゆる朝カフェのすみっこ","description":"自分で運営している作業用 BGM チャンネル。動画の編集から、タイトルと概要欄の生成、16 言語への翻訳、YouTube への投稿予約、X への告知までを、食べものの名前を 1 つ渡すだけでまとめて実行します。","dateCreated":"2026","keywords":"Python, FFmpeg, OpenAI API, YouTube Data API, X API, Google OAuth, Claude Code","author":{"@type":"Person","name":"伊藤　日菜美"},"url":"https://www.youtube.com/@%E3%82%86%E3%82%8B%E6%9C%9D%E3%82%AB%E3%83%95%E3%82%A7%E3%81%AE%E3%81%99%E3%81%BF%E3%81%A3%E3%81%93"}</script>
 <script src="../../assets/main.js" defer></script>
 </head>
 <body class="" id="top">
@@ -96,12 +96,18 @@ try {
       </p>
 
       <h1 class="detail__title">
-        ゆる朝カフェのすみっこ<span class="detail__title-ja">YouTube 運営の自動化</span>
+        ゆる朝カフェのすみっこ<span class="detail__title-ja">YouTube 運営をコマンド 1 つに畳んだ仕組み</span>
       </h1>
 
       <p class="detail__lede">毎回おなじ手順を踏むなら、押すのは一度でいいはずでした。</p>
 
       <ul class="tags tags--lg">
+        <li class="tag">Python</li>
+        <li class="tag">FFmpeg</li>
+        <li class="tag">OpenAI API</li>
+        <li class="tag">YouTube Data API</li>
+        <li class="tag">X API</li>
+        <li class="tag">Google OAuth</li>
         <li class="tag">Claude Code</li>
       </ul>
 
@@ -134,7 +140,7 @@ try {
       <span class="detail__h2-en">Overview</span>
       <span class="detail__h2-ja">概要</span>
     </h2>
-    <p class="detail__p">動画を 1 本公開するまでに、編集し、タイトルと概要欄を書き、多言語ぶんを用意し、公開し、X で告知する、という手順がありました。この一連をワンクリックでまとめて実行できるようにしたのが、この仕組みです。Claude Code を使って作りました。</p>
+    <p class="detail__p">イラストを描く様子に作業用のジャズを重ねた、1 時間の動画を公開しているチャンネルです。1 本出すまでに、素材の編集、タイトルと概要欄の執筆、多言語版の用意、投稿、公開予約、X での告知、という手順がありました。これを 1 つのコマンドにまとめたのが、この仕組みです。Claude Code を相棒に、Python と FFmpeg で組んでいます。</p>
   </section>
 
   <section class="detail__block" id="why" aria-labelledby="h-why">
@@ -143,7 +149,7 @@ try {
       <span class="detail__h2-ja">つくった理由</span>
     </h2>
     <p class="detail__p">続けられるかどうかは、1 本あたりの手間で決まると思いました。作業そのものは難しくないのに、毎回おなじことを順番にやる必要があって、そこで止まると更新が途切れます。</p>
-    <p class="detail__p">手順が決まっているなら、自動化できるはずだと考えました。とくに多言語のタイトルと概要欄は、毎回手で書くには量が多く、かといって省くと海外の視聴者に届きません。</p>
+    <p class="detail__p">とくに多言語のタイトルと概要欄は、手で書くには量が多く、かといって省くと海外の視聴者には何の動画か分かりません。やめる理由になりやすい工程から順に、機械に渡していきました。</p>
   </section>
 
   <section class="detail__block" id="features" aria-labelledby="h-features">
@@ -153,20 +159,32 @@ try {
     </h2>
     <ul class="features">
       <li class="feature-item">
-        <h3 class="feature-item__title">編集の自動化</h3>
-        <p class="feature-item__body">動画の編集工程を自動で処理します。</p>
+        <h3 class="feature-item__title">食べものの名前を 1 つ渡すだけ</h3>
+        <p class="feature-item__body">コマンドに名前を 1 つ渡すと、通し番号の採番、編集、本文の生成、投稿、サムネイル設定、公開予約、翻訳まで通しで走ります。どこまで終わったかを覚えておく必要がありません。</p>
       </li>
       <li class="feature-item">
-        <h3 class="feature-item__title">タイトルと概要欄の多言語対応</h3>
-        <p class="feature-item__body">タイトルと概要欄を複数の言語で用意し、言語ごとに出し分けます。</p>
+        <h3 class="feature-item__title">描いている場所を自動で見つけて切り出す</h3>
+        <p class="feature-item__body">素材ごとに絵の位置が違うので、切り抜く範囲を固定にできませんでした。画面を白黒にして明るい画素だけを残し、そこから絵のある四角を割り出して、16:9 に広げてから切り出しています。見つからなかったときのために、既定値も用意してあります。</p>
       </li>
       <li class="feature-item">
-        <h3 class="feature-item__title">X への自動投稿</h3>
-        <p class="feature-item__body">公開に合わせて X へ告知を投稿します。</p>
+        <h3 class="feature-item__title">動きのない時間を残さない</h3>
+        <p class="feature-item__body">描いていない時間は画面がほとんど変わらないので、そのまま流すと見ている側には止まって見えます。動きの無い区間を省いて、手が動いているところだけが残るようにしました。</p>
       </li>
       <li class="feature-item">
-        <h3 class="feature-item__title">ワンクリックでまとめて実行</h3>
-        <p class="feature-item__body">上の工程を個別に動かすのではなく、ひとつの操作でまとめて走らせます。手順を思い出す必要がなくなり、本数を出すことに集中できるようになりました。</p>
+        <h3 class="feature-item__title">ちょうど 60 分にする</h3>
+        <p class="feature-item__body">静止 2 秒 → 完成形から巻き戻す早回し 5 秒 → 通常再生 → 静止 2 秒、を 1 つの塊として無限ループさせ、3600 秒で打ち切ります。素材の長さが違っても、出来上がりは必ず 60 分です。BGM は終わりの 12 秒でフェードアウトします。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">16 言語のタイトルと概要欄</h3>
+        <p class="feature-item__body">日本語を書いたうえで、16 言語ぶんの翻訳を用意して YouTube に登録します。YouTube はタイトルと概要欄を自動翻訳しないので、ここは自分で入れる必要があります。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">翌朝 7 時に公開予約</h3>
+        <p class="feature-item__body">投稿した動画は、空いている直近の日の朝 7 時（日本時間）に予約されます。作業した時間と、公開される時間を切り離すためです。</p>
+      </li>
+      <li class="feature-item">
+        <h3 class="feature-item__title">X への告知も同じ流れで</h3>
+        <p class="feature-item__body">公開に合わせて、サムネイル画像を添えた告知を X に投稿します。動画の URL とタグまで組み立てた状態で出ます。</p>
       </li>
     </ul>
   </section>
@@ -178,13 +196,74 @@ try {
     </h2>
     <dl class="stack">
       <div class="stack__row">
+        <dt class="stack__label">全体の制御</dt>
+        <dd class="stack__value">Python（1 コマンドで 7 工程を順に実行）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">映像の編集</dt>
+        <dd class="stack__value">FFmpeg / FFprobe（切り抜き・連結・ループ・音のフェード）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">書き出し設定</dt>
+        <dd class="stack__value">H.264 crf 18 / 音声 AAC 192k / faststart</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">文章の生成</dt>
+        <dd class="stack__value">OpenAI API（タイトル・概要欄・翻訳）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">投稿</dt>
+        <dd class="stack__value">YouTube Data API v3 + Google OAuth</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">告知</dt>
+        <dd class="stack__value">X API（Tweepy・OAuth 1.0a）</dd>
+      </div>
+      <div class="stack__row">
+        <dt class="stack__label">BGM</dt>
+        <dd class="stack__value">Suno で生成し、ジャズに絞って選別</dd>
+      </div>
+      <div class="stack__row">
         <dt class="stack__label">開発</dt>
         <dd class="stack__value">Claude Code</dd>
       </div>
     </dl>
   </section>
 
+  <section class="detail__block" id="challenges" aria-labelledby="h-challenges">
+    <h2 class="detail__h2" id="h-challenges">
+      <span class="detail__h2-en">Challenges</span>
+      <span class="detail__h2-ja">つまずいたところ</span>
+    </h2>
+    <ol class="challenges">
+      <li class="challenge">
+        <h3 class="challenge__title">翻訳が不自然で、そのままでは出せなかった</h3>
+        <p class="challenge__body">はじめは Claude に翻訳させていましたが、意味は合っていてもその言語の人が普段しない言い回しになりがちでした。タイトルと概要欄は、意味が通ることよりも「その国の人が検索しそうな言葉か」のほうが大事だったので、翻訳の工程だけ OpenAI の API に投げる形に変えました。道具を 1 つに決めるより、工程ごとに向いているほうを使うという判断です。</p>
+      </li>
+      <li class="challenge">
+        <h3 class="challenge__title">翻訳を別々に送ると、YouTube に弾かれた</h3>
+        <p class="challenge__body">日本語の本文と、各言語の翻訳を別々の API 呼び出しで送ったところ、defaultLanguageNotSet というエラーで拒否されました。元の言語の指定と翻訳は、同じ呼び出しの中で一緒に送る必要がありました。あわせて、YouTube が自動で付ける字幕を先に消してから書き込むようにしています。</p>
+      </li>
+      <li class="challenge">
+        <h3 class="challenge__title">FFmpeg が日本語のフォルダ名を読めなかった</h3>
+        <p class="challenge__body">動画をつなぐ工程で、ファイルの一覧を書いた文字列の中の日本語パスが文字化けし、「開けない」というエラーで止まりました。一覧を渡す方式をやめ、1 つの動画をその場で繰り返す方式に変えたことで、日本語パスを渡さずに済むようになりました。環境のせいで動かないときは、直すより迂回したほうが早いことがあると分かりました。</p>
+      </li>
+      <li class="challenge">
+        <h3 class="challenge__title">見ていて止まって見える時間があった</h3>
+        <p class="challenge__body">自分で通して見たときに、手を止めている間は画面が変わらず、動画が固まったように見えることに気づきました。動きの無い区間を省く処理を入れて、手が動いているところだけが残るようにしました。作っている側だと気づきにくいので、完成物を視聴者として見る時間を必ず取るようにしています。</p>
+      </li>
+    </ol>
+  </section>
 
+  <section class="detail__block" id="learned" aria-labelledby="h-learned">
+    <h2 class="detail__h2" id="h-learned">
+      <span class="detail__h2-en">What I learned</span>
+      <span class="detail__h2-ja">学んだこと</span>
+    </h2>
+    <p class="detail__p">AI は 1 つに決めなくていい、と考えるようになりました。実装は Claude Code、翻訳の言い回しは OpenAI、BGM は Suno、というように、工程ごとに向いているものが違います。どれを使うかより、どこを任せてどこを自分で判断するかのほうが効きました。</p>
+    <p class="detail__p">自動化で効くのは、難しい工程より「やめる理由になる工程」だと分かりました。編集そのものより、多言語の文章を毎回書くことのほうが続かない原因でした。手が止まる場所を先に潰したほうが、本数が出ます。</p>
+    <p class="detail__p">API は、動く・動かないの間に「作法が違うと拒まれる」層があると知りました。翻訳を別送りにして弾かれた件は、やりたいことは正しいのに送り方だけが違っていた例です。エラーの文言をそのまま調べる癖がつきました。</p>
+  </section>
 
     <nav class="detail__foot" aria-label="ページ内の移動">
       <a class="backlink" href="../../#works"><span aria-hidden="true">←</span> ほかの作品を見る</a>
