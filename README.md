@@ -1,4 +1,5 @@
 # ポートフォリオサイト
+<img width="1375" height="666" alt="スクリーンショット 2026-10-21 200449" src="https://github.com/user-attachments/assets/4723cf16-9ab5-496f-b241-410347d85f0f" />
 
 作品と、そのつくり方をまとめた 1 ページ + 作品詳細ページのサイトです。
 フレームワークは使っていません。`node tools/build.mjs` で静的な HTML を書き出す方式です。
