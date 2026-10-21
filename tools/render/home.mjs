@@ -18,9 +18,14 @@ const LEVELS = {
    作品カード 1 枚
    detail がある作品はカード全体がリンクになります。
    ------------------------------------------------------------ */
-export function workCard(work, { href, thumbImage }) {
+export function workCard(work, { href, thumbImage, thumbSize }) {
+  /* 画像の実寸が分かるときだけ width / height を書きます。
+     本当の大きさを書いておくと、読み込む前に場所が確保されて
+     表示がガタつきません（間違った値を書くほうが害になります）。 */
+  const size = thumbSize ? ` width="${thumbSize.w}" height="${thumbSize.h}"` : "";
+
   const media = thumbImage
-    ? `<img class="thumb__img" src="${escAttr(thumbImage)}" alt="" width="800" height="600" loading="lazy" decoding="async">`
+    ? `<img class="thumb__img" src="${escAttr(thumbImage)}"${size} alt="" loading="lazy" decoding="async">`
     : thumbSvg(work.thumb);
 
   const tech = each(
@@ -72,7 +77,9 @@ export function home(site, cards, featured) {
       <a class="feature" href="${escAttr(featured.href)}">
         <div class="feature__media">${
           featured.thumbImage
-            ? `<img class="thumb__img" src="${escAttr(featured.thumbImage)}" alt="" width="800" height="600" decoding="async">`
+            ? `<img class="thumb__img" src="${escAttr(featured.thumbImage)}"${
+                featured.thumbSize ? ` width="${featured.thumbSize.w}" height="${featured.thumbSize.h}"` : ""
+              } alt="" fetchpriority="high" decoding="async">`
             : thumbSvg(featured.work.thumb)
         }</div>
         <div class="feature__body">

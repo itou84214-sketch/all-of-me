@@ -53,6 +53,69 @@ async function findThumb(slug) {
   return null;
 }
 
+/* ---- 画像の実寸を読む --------------------------------------
+   <img> に本当の width / height を書いておくと、ブラウザが
+   読み込む前に場所を確保できるので、表示がガタつきません。
+   ファイルの先頭だけを見て判断します（ライブラリは使いません）。 */
+async function imageSize(relPath) {
+  const buf = await readFile(rel(relPath));
+
+  /* PNG: 先頭 8 バイトが署名、そのあとの IHDR に幅と高さが入っている */
+  if (buf.length > 24 && buf.toString("ascii", 1, 4) === "PNG") {
+    return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  }
+
+  /* JPEG: 0xFFD8 で始まる。区切り記号をたどって SOF（画像の大きさ）を探す */
+  if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i < buf.length - 9) {
+      if (buf[i] !== 0xff) { i++; continue; }
+      const marker = buf[i + 1];
+      // SOF0-3, SOF5-7, SOF9-11, SOF13-15 が大きさを持つ区画
+      const isSOF =
+        (marker >= 0xc0 && marker <= 0xc3) ||
+        (marker >= 0xc5 && marker <= 0xc7) ||
+        (marker >= 0xc9 && marker <= 0xcb) ||
+        (marker >= 0xcd && marker <= 0xcf);
+      if (isSOF) return { h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) };
+      if (marker === 0xd8 || marker === 0xd9 || (marker >= 0xd0 && marker <= 0xd7)) { i += 2; continue; }
+      i += 2 + buf.readUInt16BE(i + 2);
+    }
+  }
+
+  /* WebP など、ここで読めない形式は null を返します。
+     その場合 width / height は書かれませんが、表示そのものは
+     CSS の aspect-ratio が決めるので崩れません。 */
+  return null;
+}
+
+/* ---- サムネイルの比率が CSS と合っているか確かめる ----------
+   assets/style.css の --thumb-ratio が、置いた画像の比率と
+   食い違っていると、画像の上下（または左右）が切れます。
+   別の比率の画像に差し替えたときに気づけるよう、ここで知らせます。 */
+let cssThumbRatio = null;
+async function loadCssThumbRatio() {
+  try {
+    const css = await readFile(rel("assets", "style.css"), "utf8");
+    const m = css.match(/--thumb-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)\s*;/);
+    if (m) cssThumbRatio = Number(m[1]) / Number(m[2]);
+  } catch {
+    /* 読めなくてもビルドは続けます */
+  }
+}
+
+function checkThumbRatio(slug, size) {
+  if (!size || !cssThumbRatio) return;
+  const imgRatio = size.w / size.h;
+  const diff = Math.abs(imgRatio - cssThumbRatio) / cssThumbRatio;
+  if (diff > 0.02) {
+    console.log(`  ※ ${slug} の画像（${size.w}×${size.h}・比率 ${imgRatio.toFixed(3)}）は`);
+    console.log(`     assets/style.css の --thumb-ratio（${cssThumbRatio.toFixed(3)}）と違います。`);
+    console.log(`     このままだと画像の端が切れます。--thumb-ratio を ${size.w} / ${size.h} に直すか、`);
+    console.log(`     画像のほうを合わせてください。`);
+  }
+}
+
 /* 書き出し。フォルダが無ければ作ります。書いたパスを返します */
 async function emit(relPath, content) {
   const full = rel(relPath);
@@ -120,7 +183,7 @@ function makeView(profile) {
 /* ============================================================
    1 つの名義ぶんを書き出す
    ============================================================ */
-async function buildVariant(profile, thumbs) {
+async function buildVariant(profile, thumbs, thumbSizes) {
   const view = makeView(profile);
   const isRoot = profile.out === "";
   const written = [];
@@ -133,13 +196,14 @@ async function buildVariant(profile, thumbs) {
 
   for (const work of sorted) {
     const thumbImage = thumbs[work.slug];
+    const thumbSize = thumbSizes[work.slug] || null;
     const href = work.detail ? `works/${work.slug}/` : null;
 
-    cardHtml.push(workCard(work, { href, thumbImage }));
-    if (!featured && href) featured = { work, href, thumbImage };
+    cardHtml.push(workCard(work, { href, thumbImage, thumbSize }));
+    if (!featured && href) featured = { work, href, thumbImage, thumbSize };
 
     if (work.detail) {
-      const built = workPage(view, work, { thumbImage });
+      const built = workPage(view, work, { thumbImage, thumbSize });
       const html = page(view, {
         title: built.title,
         description: built.description,
@@ -315,14 +379,22 @@ async function build() {
   console.log("\nサイトを組み立てています…\n");
   checkSlugs(works);
   checkProfiles(profiles);
+  await loadCssThumbRatio();
 
   /* サムネイルの有無は名義によらないので、先に 1 回だけ調べる */
   const thumbs = {};
-  for (const w of works) thumbs[w.slug] = await findThumb(w.slug);
+  const thumbSizes = {};
+  for (const w of works) {
+    thumbs[w.slug] = await findThumb(w.slug);
+    if (thumbs[w.slug]) {
+      thumbSizes[w.slug] = await imageSize(thumbs[w.slug]);
+      checkThumbRatio(w.slug, thumbSizes[w.slug]);
+    }
+  }
 
   const results = [];
   for (const profile of profiles) {
-    const r = await buildVariant(profile, thumbs);
+    const r = await buildVariant(profile, thumbs, thumbSizes);
     results.push({ profile, ...r });
 
     console.log(`■ ${profile.label}`);

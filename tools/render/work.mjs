@@ -20,11 +20,14 @@ ${inner}
   </section>`;
 }
 
-export function workPage(site, work, { thumbImage }) {
+export function workPage(site, work, { thumbImage, thumbSize }) {
   const d = work.detail;
 
+  /* 画像の実寸が分かるときだけ width / height を書きます */
+  const size = thumbSize ? ` width="${thumbSize.w}" height="${thumbSize.h}"` : "";
+
   const media = thumbImage
-    ? `<img class="thumb__img" src="${escAttr(thumbImage)}" alt="${escAttr(work.title + " のスクリーンショット")}" width="1200" height="900" decoding="async">`
+    ? `<img class="thumb__img" src="${escAttr(thumbImage)}"${size} alt="${escAttr(work.title + " の画面")}" fetchpriority="high" decoding="async">`
     : thumbSvg(work.thumb);
 
   /* 外部リンク。データに書かれていないものはボタンごと出しません */

@@ -49,9 +49,18 @@
   --font-display: "Instrument Serif", "Times New Roman", "Hiragino Mincho ProN", serif;
   --font-sans: "Zen Kaku Gothic New", -apple-system, BlinkMacSystemFont,
                "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+
+  /* 和文の見出し用。英文が明朝系（Instrument Serif）なので、
+     氏名の漢字もそろえて明朝にしています */
+  --font-jp-serif: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho",
+                   "YuMincho", "MS PMincho", serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   /* 余白と幅 */
+  /* サムネイルの縦横比。assets/thumbs に置く画像の比率に合わせています。
+     別の比率の画像に差し替えるときは、ここだけ直せば 3 か所に反映されます。 */
+  --thumb-ratio: 1600 / 881;
+
   --shell: 1160px;
   --gutter: clamp(1.25rem, 5vw, 3.5rem);
   --section-y: clamp(5rem, 11vw, 9rem);
@@ -271,7 +280,7 @@ button {
 /* ---- サムネイルの枠 ---- */
 .thumb {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--thumb-ratio);
   overflow: hidden;
   background: var(--paper-2);
   border-bottom: 1px solid var(--line-soft);
@@ -481,10 +490,17 @@ button {
   letter-spacing: -.005em;
   line-height: 1.2;
 }
+/* 氏名の漢字。以前は小さく淡すぎて読めなかったので、
+   明朝にして大きさと濃さを上げています。
+   和文は同じ級数でも欧文より大きく見えるため、
+   ローマ字（最大 2rem）に対して 1.3rem でつり合います */
 .hero__name-ja {
-  font-size: .82rem;
-  letter-spacing: .1em;
-  color: var(--ink-3);
+  font-family: var(--font-jp-serif);
+  font-size: clamp(1.05rem, .9rem + .7vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  color: var(--ink);
 }
 
 /* いちばん大きく出る一文。2 行目だけイタリックにして流れをつくります */
@@ -521,7 +537,7 @@ button {
 .feature:hover { transform: translateY(-3px); border-color: var(--ink-3); }
 
 .feature__media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--thumb-ratio);
   background: var(--paper-2);
   border-bottom: 1px solid var(--line-soft);
 }
@@ -977,7 +993,7 @@ button {
 
 .detail__hero { margin-block: clamp(2.5rem, 5vw, 4rem); }
 .thumb--hero {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: var(--thumb-ratio);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }

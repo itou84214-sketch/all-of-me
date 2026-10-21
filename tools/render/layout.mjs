@@ -149,7 +149,7 @@ export function page(site, opts) {
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;family=Zen+Old+Mincho:wght@500;700&amp;display=swap">
 <link rel="stylesheet" href="${escAttr(asset("assets/style.css"))}">
 
 <!-- 保存済みの配色を、描画される前に当てます（切り替え時に白く光るのを防ぐため） -->
