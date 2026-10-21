@@ -89,6 +89,40 @@ async function imageSize(relPath) {
   return null;
 }
 
+/* ---- 書き出したページのリンク切れを調べる ------------------
+   ページごとに階層が違うので、src / href に書いた相対パスは
+   書き間違えやすい場所です（../../ の付け忘れなど）。
+   実際にそのファイルがあるかを、書き出した直後に確かめます。
+   見つからなければビルドを失敗させます。 */
+async function checkLinks(writtenPaths) {
+  const missing = [];
+
+  for (const relPath of writtenPaths) {
+    if (!relPath.endsWith(".html")) continue;
+    const html = await readFile(rel(relPath), "utf8");
+    const pageDir = path.dirname(relPath);
+
+    for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const target = m[1];
+      /* 外部・データ・ページ内リンク・メールは対象外 */
+      if (/^(https?:|data:|mailto:|#|\/\/)/.test(target)) continue;
+
+      /* 問い合わせ文字列と # 以降を落とす */
+      const clean = target.split(/[?#]/)[0];
+      if (!clean) continue;
+
+      /* フォルダ指定（末尾 /）は index.html を見る */
+      const asFile = clean.endsWith("/") ? clean + "index.html" : clean;
+      const full = path.resolve(rel(pageDir), asFile);
+
+      if (!(await exists(full))) {
+        missing.push({ page: relPath.replace(/\\/g, "/"), target });
+      }
+    }
+  }
+  return missing;
+}
+
 /* ---- サムネイルの比率が CSS と合っているか確かめる ----------
    assets/style.css の --thumb-ratio が、置いた画像の比率と
    食い違っていると、画像の上下（または左右）が切れます。
@@ -411,6 +445,18 @@ async function build() {
     }
     console.log("");
   }
+
+  /* ---- リンク切れの確認 ---- */
+  const allWritten = results.flatMap((r) => r.written);
+  const broken = await checkLinks(allWritten);
+
+  if (broken.length) {
+    console.error("リンク切れがあります:");
+    for (const b of broken) console.error(`  ${b.page}  ->  ${b.target}`);
+    console.error("");
+    throw new Error("リンク切れが見つかりました。上の箇所を直してから、もう一度実行してください。");
+  }
+  console.log(`リンク切れ: なし（${allWritten.filter((f) => f.endsWith(".html")).length} ページを確認）`);
 
   /* ---- 漏洩チェック ----
      名義が 2 つ以上あるとき（たとえばペンネーム版と本名版を並べるとき）だけ

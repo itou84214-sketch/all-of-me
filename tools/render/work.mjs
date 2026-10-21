@@ -34,8 +34,14 @@ export function workPage(site, work, { thumbImage, thumbSize }) {
   /* 画像の実寸が分かるときだけ width / height を書きます */
   const size = thumbSize ? ` width="${thumbSize.w}" height="${thumbSize.h}"` : "";
 
+  /* thumbImage は「サイトの入口から見たパス」（例: assets/thumbs/x.jpg）で渡ってきます。
+     このページは works/<slug>/ の 2 階層下にあるので、../../ を足さないと
+     works/<slug>/assets/... という存在しない場所を見に行ってしまいます。
+     （layout.mjs が style.css や main.js に ../../ を付けているのと同じ理由） */
+  const mediaSrc = thumbImage ? `../../${thumbImage}` : null;
+
   const media = thumbImage
-    ? `<img class="thumb__img" src="${escAttr(thumbImage)}"${size} alt="${escAttr(work.title + " の画面")}" fetchpriority="high" decoding="async">`
+    ? `<img class="thumb__img" src="${escAttr(mediaSrc)}"${size} alt="${escAttr(work.title + " の画面")}" fetchpriority="high" decoding="async">`
     : thumbSvg(work.thumb);
 
   /* 外部リンク。データに書かれていないものはボタンごと出しません */
