@@ -82,7 +82,17 @@ ${links ? `      <p class="detail__actions">\n${links}\n      </p>` : ""}
       <div class="thumb thumb--hero">${media}</div>
 ${thumbImage ? "" : `      <figcaption class="detail__caption">図案はこのページのために描いたものです。実際の画面は「サイトを見る」から確認できます。</figcaption>`}
     </figure>
-${block("overview", "Overview", "概要", d.overview ? `    <p class="detail__p">${esc(d.overview)}</p>` : "")}
+${block(
+  "overview",
+  "Overview",
+  "概要",
+  /* 概要は 1 つの文字列ですが、改行で区切られていれば段落に分けます。
+     work.txt で空の行を入れたときに、ちゃんと段落が変わるようにするためです。 */
+  each(
+    String(d.overview || "").split("\n").map((t) => t.trim()).filter(Boolean),
+    (p) => `    <p class="detail__p">${esc(p)}</p>`
+  )
+)}
 ${block(
   "why",
   "Why I made it",
@@ -118,6 +128,33 @@ ${block(
         <h3 class="challenge__title">${esc(c.title)}</h3>
         <p class="challenge__body">${esc(c.body)}</p>
       </li>`)
+)}
+${block(
+  "process",
+  "Process",
+  "制作プロセス",
+  wrap('    <ol class="process">', "    </ol>", d.process, (img, i) => {
+    /* 画像は「サイトの入口から見たパス」で渡ってくるので、
+       2 階層下のこのページからは ../../ を足します（サムネと同じ理由） */
+    const src = `../../${img.src}`;
+    /* 実寸を書いておくと、読み込み前に場所が確保されて画面が跳ねません */
+    const size = img.w && img.h ? ` width="${img.w}" height="${img.h}"` : "";
+    /* 最初の1枚だけは先に読み込みます。残りは見えたときで十分です */
+    const lazy = i === 0 ? "" : ` loading="lazy"`;
+    /* 説明文が無い画像は <figcaption> ごと出しません。
+       空の枠だけが残って、下線が宙に浮くのを防ぐためです */
+    const caption = img.caption
+      ? `\n          <figcaption class="process__caption">${esc(img.caption)}</figcaption>`
+      : "";
+    /* 説明文があるならそれが説明になるので、alt は空にして
+       読み上げの重複を避けます（無いときだけ順番を伝えます） */
+    const alt = img.caption ? "" : `制作途中の資料 ${i + 1}`;
+    return `      <li class="process__step">
+        <figure class="process__figure">
+          <img class="process__img" src="${escAttr(src)}"${size}${lazy} decoding="async" alt="${escAttr(alt)}">${caption}
+        </figure>
+      </li>`;
+  })
 )}
 ${block(
   "learned",

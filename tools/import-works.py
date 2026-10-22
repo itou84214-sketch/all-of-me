@@ -22,6 +22,7 @@ assets/ に入るのは、サイト用に軽くしたコピーです。
     python -m pip install Pillow
 """
 
+import datetime
 import json
 import re
 import sys
@@ -35,6 +36,15 @@ except ImportError:
         "Pillow が入っていません。次を実行してから、もう一度試してください。\n"
         "    python -m pip install Pillow"
     )
+
+# iPhone の HEIC 形式も開けるようにする。
+# pillow-heif が入っていなければ、HEIC 以外はそのまま使えます。
+try:
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+    HEIF_OK = True
+except ImportError:
+    HEIF_OK = False
 
 # Windows のコンソールでも日本語が化けにくいように
 for _s in (sys.stdout, sys.stderr):
@@ -56,7 +66,11 @@ THUMB_W, THUMB_H = 1600, 881
 PROCESS_MAX_W = 1600
 JPEG_QUALITY = 82
 
-IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff")
+# サムネの作り方。contain=全体を収める（既定） / cover=切り抜いて埋める
+COVER_MODE = "contain"
+
+IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff",
+              ".heic", ".heif")
 
 # work.txt の「キー: 値」で書ける項目
 HEADER_KEYS = {
@@ -211,11 +225,41 @@ def open_fixed(path):
     return im.convert("RGB")
 
 
-def make_cover(src, slug):
-    """cover 画像を 1600x881 に切り抜いて assets/thumbs/<slug>.jpg に保存"""
+def edge_color(im):
+    """画像のふちの平均色。余白を埋める色に使います"""
+    w, h = im.size
+    px = []
+    for x in range(0, w, max(1, w // 40)):
+        px.append(im.getpixel((x, 0)))
+        px.append(im.getpixel((x, h - 1)))
+    for y in range(0, h, max(1, h // 40)):
+        px.append(im.getpixel((0, y)))
+        px.append(im.getpixel((w - 1, y)))
+    n = len(px)
+    return tuple(sum(c[i] for c in px) // n for i in range(3))
+
+
+def make_cover(src, slug, mode="contain"):
+    """cover 画像を 1600x881 に整えて assets/thumbs/<slug>.jpg に保存
+
+    mode="contain" … 切らずに全体を収め、余りをふちの色で埋める（既定）
+    mode="cover"   … 枠いっぱいに広げ、はみ出した所を切り落とす
+
+    既定を contain にしているのは、絵や写真の「作品そのもの」を
+    切り落とさないためです。縦長の絵を横長の枠に cover で入れると、
+    上下が大きく失われて何の作品か分からなくなります。
+    """
     THUMB_DIR.mkdir(parents=True, exist_ok=True)
     im = open_fixed(src)
-    im = ImageOps.fit(im, (THUMB_W, THUMB_H), method=Image.LANCZOS, centering=(0.5, 0.5))
+
+    if mode == "cover":
+        im = ImageOps.fit(im, (THUMB_W, THUMB_H), method=Image.LANCZOS, centering=(0.5, 0.5))
+    else:
+        bg = Image.new("RGB", (THUMB_W, THUMB_H), edge_color(im))
+        fitted = ImageOps.contain(im, (THUMB_W, THUMB_H), Image.LANCZOS)
+        bg.paste(fitted, ((THUMB_W - fitted.width) // 2, (THUMB_H - fitted.height) // 2))
+        im = bg
+
     out = THUMB_DIR / (slug + ".jpg")
     im.save(out, "JPEG", quality=JPEG_QUALITY, optimize=True, progressive=True)
     return out
@@ -270,7 +314,7 @@ def build_one(folder):
 
     txt = folder / "work.txt"
     if not txt.exists():
-        raise WorkError(slug + "/work.txt がありません。_テンプレート をコピーしてください。")
+        raise WorkError(slug + "/work.txt がありません。_テンプレート1-画像だけ などをコピーしてください。")
 
     header, sections = parse_work_txt(txt)
 
@@ -315,7 +359,7 @@ def build_one(folder):
     covers = [p for p in folder.iterdir()
               if p.is_file() and p.stem.lower() == "cover" and p.suffix.lower() in IMAGE_EXTS]
     if covers:
-        make_cover(covers[0], slug)
+        make_cover(covers[0], slug, COVER_MODE)
 
     proc_dir = folder / "process"
     process = make_process(proc_dir, slug) if proc_dir.is_dir() else []
@@ -347,11 +391,112 @@ def build_one(folder):
     return work, bool(covers), len(process)
 
 
+def unique_slug(base, taken):
+    """すでに使われている名前とぶつからないようにする"""
+    if base not in taken:
+        taken.add(base)
+        return base
+    n = 2
+    while (base + "-" + str(n)) in taken:
+        n += 1
+    taken.add(base + "-" + str(n))
+    return base + "-" + str(n)
+
+
+def intake():
+    """_まとめて入れる/ に放り込まれた画像を、1 枚につき 1 作品のフォルダにする。
+
+    フォルダを作ったり work.txt を書いたりしなくても、
+    画像をまとめて置くだけで作品として並ぶようにするための入口です。
+    取り込んだ画像は作品フォルダへ移すので、箱は毎回空になります。
+    """
+    inbox = SRC_DIR / "_まとめて入れる"
+    if not inbox.is_dir():
+        return 0
+
+    images = sorted(
+        (p for p in inbox.iterdir()
+         if p.is_file() and p.suffix.lower() in IMAGE_EXTS),
+        key=lambda p: p.name,
+    )
+    if not images:
+        return 0
+
+    taken = {p.name for p in SRC_DIR.iterdir() if p.is_dir()}
+    made = 0
+
+    for src in images:
+        # ファイル名がそのまま URL に使える形なら、それを活かす。
+        # 日本語や空白が入っているときは連番にする（URL に使えないため）
+        cand = src.stem.lower().replace(" ", "-").replace("_", "-")
+        if re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", cand):
+            slug = unique_slug(cand, taken)
+        else:
+            n = 1
+            while ("work-%03d" % n) in taken:
+                n += 1
+            slug = unique_slug("work-%03d" % n, taken)
+
+        folder = SRC_DIR / slug
+        folder.mkdir(parents=True, exist_ok=True)
+
+        # 画像は cover として作品フォルダへ移す（箱を空にするため）
+        src.replace(folder / ("cover" + src.suffix.lower()))
+
+        # 年は、まずファイル名の先頭の日付から拾う。
+        # スマホやクラウドから書き出すと 2023-01-26_22-31-41_022.jpg の
+        # ような名前になるため、そこに撮った年が入っています。
+        # 無ければファイルの更新日を使います。どちらも work.txt で直せます。
+        year = None
+        m = re.match(r"(19|20)\d{2}", src.stem)
+        if m:
+            year = int(m.group(0))
+        if not year:
+            try:
+                year = datetime.datetime.fromtimestamp(
+                    (folder / ("cover" + src.suffix.lower())).stat().st_mtime).year
+            except Exception:
+                year = datetime.date.today().year
+
+        (folder / "work.txt").write_text(
+            "# 画像から自動で作りました。\n"
+            "# 下の 3 行と説明文を、あとから自由に書き換えてください。\n"
+            "\n"
+            "タイトル: " + src.stem + "\n"
+            "年: " + str(year) + "\n"
+            "分類: 作品\n"
+            "\n"
+            "## 一覧に出す説明\n"
+            "（ここに 1〜2 文の説明を書いてください）\n"
+            "\n"
+            "\n"
+            "# 制作の過程も見せたくなったら、このフォルダに process フォルダを作り、\n"
+            "#   01-ラフ.jpg  02-下塗り.jpg …\n"
+            "# のように画像を入れてください。くわしいページが自動でできます。\n",
+            encoding="utf-8",
+        )
+        print("  取り込み  " + src.name + "  →  works-src/" + slug + "/")
+        made += 1
+
+    return made
+
+
 def main():
+    global COVER_MODE
+    if "--cover" in sys.argv:
+        COVER_MODE = "cover"
+        print("サムネイル: 切り抜いて枠を埋めます（--cover）")
+        print("")
+
     if not SRC_DIR.is_dir():
         SRC_DIR.mkdir(parents=True, exist_ok=True)
         print("works-src/ を作りました。ここに作品フォルダを入れてください。")
         return 0
+
+    # 「_まとめて入れる」に放り込まれた画像を、先に作品フォルダへ変換する
+    taken_in = intake()
+    if taken_in:
+        print("  （" + str(taken_in) + " 枚を作品フォルダにしました）\n")
 
     folders = sorted(
         p for p in SRC_DIR.iterdir()
@@ -360,7 +505,8 @@ def main():
 
     if not folders:
         print("works-src/ に作品フォルダがまだありません。")
-        print("_テンプレート をコピーして、フォルダ名を作品の slug にしてください。")
+        print("_テンプレート1-画像だけ か _テンプレート2-くわしく をコピーして、")
+        print("フォルダ名を作品の名前（半角小文字）に変えてください。")
 
     works, errors = [], []
     for folder in folders:
