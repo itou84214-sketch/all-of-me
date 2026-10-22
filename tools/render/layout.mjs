@@ -162,13 +162,8 @@ export function page(site, opts) {
 <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15141a" media="(prefers-color-scheme: dark)">
 
-<!-- ファビコン（タブに出る小さなアイコン）。
-     タブ用は縮小専用の 32px を使っています。大きい画像をそのまま縮めると
-     細い線がつぶれて、何の絵か分からなくなるためです。
-     差し替えるときは assets/icon.png を入れ替えてください。 -->
-<link rel="icon" sizes="32x32" href="${escAttr(asset("assets/icon-32.png"))}">
-<link rel="icon" sizes="400x400" href="${escAttr(asset("assets/icon.png"))}">
-<link rel="apple-touch-icon" href="${escAttr(asset("assets/icon.png"))}">
+<!-- ファビコン。画像ファイルを使わず、その場で描いています -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315141a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23b0442a' stroke-width='2.5'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

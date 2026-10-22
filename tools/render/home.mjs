@@ -126,47 +126,20 @@ ${each(hero.headline, (line, i) => `        <span class="hero__headline-line${i 
 
 
 <!-- ============================================================
-     Works … 作品そのものを並べる場所。
-     詳細ページを持たない作品（画像だけの作品）がここに入ります。
+     Works
      ============================================================ -->
 <section class="section" id="works" aria-labelledby="worksTitle">
   <div class="shell">
     <header class="section__head">
       <p class="section__no">01</p>
       <h2 class="section__title" id="worksTitle">Works</h2>
-      <p class="section__sub">作品</p>
+      <p class="section__sub">つくったもの</p>
     </header>
-${
-  cards.galleryCount
-    ? `
-    <ul class="cards cards--gallery">
-${cards.gallery}
-    </ul>`
-    : `
-    <p class="section__empty">ここに作品が並びます。</p>`
-}
-  </div>
-</section>
-
-
-<!-- ============================================================
-     Making … 制作の過程まで読める作品。
-     詳細ページを持つ作品だけがここに入ります。
-     ============================================================ -->
-<section class="section section--tint" id="making" aria-labelledby="makingTitle">
-  <div class="shell">
-    <header class="section__head">
-      <p class="section__no">02</p>
-      <h2 class="section__title" id="makingTitle">Making</h2>
-      <p class="section__sub">制作のきろく</p>
-    </header>
-
-    <p class="section__note">つくる過程やつまずいたところまで残している作品です。カードを押すと、くわしいページが開きます。</p>
 
     <ul class="cards">
-${cards.stories}
+${cards}
 
-      <!-- 次の作品ができたら works-src/ にフォルダを足してください。
+      <!-- 次の作品ができたら data/works.js に足してください。
            この枠を消したいときは、この <li> ごと削除して
            node tools/build.mjs を実行し直してください -->
       <li class="card card--next" aria-hidden="true">
@@ -183,10 +156,10 @@ ${cards.stories}
 <!-- ============================================================
      About
      ============================================================ -->
-<section class="section" id="about" aria-labelledby="aboutTitle">
+<section class="section section--tint" id="about" aria-labelledby="aboutTitle">
   <div class="shell">
     <header class="section__head">
-      <p class="section__no">03</p>
+      <p class="section__no">02</p>
       <h2 class="section__title" id="aboutTitle">About</h2>
       <p class="section__sub">わたしについて</p>
     </header>
@@ -217,10 +190,10 @@ ${each(
 <!-- ============================================================
      Skills
      ============================================================ -->
-<section class="section section--tint" id="skills" aria-labelledby="skillsTitle">
+<section class="section" id="skills" aria-labelledby="skillsTitle">
   <div class="shell">
     <header class="section__head">
-      <p class="section__no">04</p>
+      <p class="section__no">03</p>
       <h2 class="section__title" id="skillsTitle">Skills</h2>
       <p class="section__sub">できること</p>
     </header>
@@ -264,10 +237,10 @@ ${each(
 <!-- ============================================================
      Development / AI
      ============================================================ -->
-<section class="section" id="development" aria-labelledby="devTitle">
+<section class="section section--tint" id="development" aria-labelledby="devTitle">
   <div class="shell">
     <header class="section__head">
-      <p class="section__no">05</p>
+      <p class="section__no">04</p>
       <h2 class="section__title" id="devTitle">Development</h2>
       <p class="section__sub">AI とのつくり方</p>
     </header>
@@ -310,7 +283,7 @@ ${each(
 <section class="section section--contact" id="contact" aria-labelledby="contactTitle">
   <div class="shell">
     <header class="section__head">
-      <p class="section__no">06</p>
+      <p class="section__no">05</p>
       <h2 class="section__title" id="contactTitle">Contact</h2>
       <p class="section__sub">ご連絡</p>
     </header>

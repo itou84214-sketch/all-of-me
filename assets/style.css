@@ -459,85 +459,9 @@ button {
    5. Hero
    ============================================================ */
 .hero {
-  position: relative;
-  isolation: isolate;
   padding-block: clamp(3.5rem, 8vw, 7rem) clamp(4rem, 9vw, 8rem);
   border-bottom: 1px solid var(--line);
 }
-
-/* ---- 名前が出る一番上の背景 --------------------------------
-   絵の具のパレットの写真を敷いています。
-   写真をそのまま敷くと文字が読めなくなるので、上に薄い膜を重ねて
-   コントラストを確保しています（膜の濃さは明暗テーマで変えます）。
-   差し替えるときは assets/hero-bg.jpg を入れ替えてください。 */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: url("hero-bg.jpg") center / cover no-repeat;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  /* 文字が乗る左側を濃いめに、右の作品サムネ側を薄くします */
-  background: linear-gradient(
-    100deg,
-    rgba(247, 245, 240, .94) 0%,
-    rgba(247, 245, 240, .88) 45%,
-    rgba(247, 245, 240, .62) 100%
-  );
-}
-
-:root[data-theme="dark"] .hero::after {
-  background: linear-gradient(
-    100deg,
-    rgba(21, 20, 26, .93) 0%,
-    rgba(21, 20, 26, .86) 45%,
-    rgba(21, 20, 26, .60) 100%
-  );
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero::after {
-    background: linear-gradient(
-      100deg,
-      rgba(21, 20, 26, .93) 0%,
-      rgba(21, 20, 26, .86) 45%,
-      rgba(21, 20, 26, .60) 100%
-    );
-  }
-}
-
-/* 画面が狭いときは、文字の下にも確実に膜がかかるよう全体を濃くします */
-@media (max-width: 760px) {
-  .hero::after {
-    background: rgba(247, 245, 240, .90);
-  }
-  :root[data-theme="dark"] .hero::after { background: rgba(21, 20, 26, .90); }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .hero::after { background: rgba(21, 20, 26, .90); }
-  }
-}
-
-/* ---- Works / Making の補足文と、作品が 0 件のとき ---------- */
-.section__note {
-  max-width: 42rem;
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
-  font-size: .88rem;
-  line-height: 1.95;
-  color: var(--ink-2);
-}
-
-.section__empty {
-  padding: 3rem 0;
-  color: var(--ink-3);
-  font-size: .88rem;
-}
-
 
 .hero__inner {
   display: grid;
@@ -674,13 +598,6 @@ button {
   grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
   gap: clamp(1.25rem, 2.5vw, 2rem);
 }
-/* ---- 作品だけを並べる一覧 ----------------------------------
-   こちらは押せないカードなので、文字情報を減らして
-   絵が主役になるよう、1 行に多めに並べます。 */
-.cards--gallery {
-  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
-}
-
 
 .card {
   background: var(--surface);
@@ -1170,53 +1087,6 @@ button {
 .challenge__title { font-size: 1rem; font-weight: 700; margin-bottom: .45rem; }
 .challenge__body { font-size: .88rem; line-height: 1.95; color: var(--ink-2); }
 
-/* ---- 制作プロセス ------------------------------------------
-   資料を上から順に読んでいけるよう、縦に積みます。
-   ラフや手書きのメモは縦長・横長が混ざるので、比率は固定せず
-   画像そのものの形のまま出します（切り取ると意味が変わるため）。
-   番号の見た目は上の .challenge に合わせています。 */
-.process { display: grid; gap: clamp(2rem, 4vw, 3rem); counter-reset: pr; }
-
-.process__figure { margin: 0; }
-
-.process__img {
-  display: block;
-  /* ラフは縦長・横長が混ざります。横幅だけを 100% にすると、
-     縦長の資料が 1 枚で画面を埋め尽くしてしまうので、
-     高さにも上限を置いて「1 画面に収まる」大きさにしています。 */
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: min(78vh, 34rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  /* 読み込みが終わるまでの下地。白い画像でも枠が見えるようにします */
-  background: var(--paper-2);
-}
-
-/* 説明文。番号と文を横に並べ、文が折り返しても番号は先頭に留めます */
-.process__caption {
-  display: flex;
-  gap: .9rem;
-  margin-top: .9rem;
-  font-size: .84rem;
-  line-height: 1.95;
-  color: var(--ink-2);
-}
-.process__caption::before {
-  counter-increment: pr;
-  content: counter(pr, decimal-leading-zero);
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: .72rem;
-  letter-spacing: .06em;
-  line-height: 2.3;
-  color: var(--accent);
-}
-
-/* 説明文が無い画像でも、番号の並びがずれないように数えておきます */
-.process__step:not(:has(.process__caption)) { counter-increment: pr; }
-
 .detail__foot {
   display: flex;
   flex-wrap: wrap;
@@ -1260,6 +1130,5 @@ button {
   .site-header, .skip-link, .card--next, .theme-toggle { display: none; }
   body { background: #fff; color: #000; font-size: 10.5pt; }
   .section { padding-block: 1.5rem; }
-  .process__step, .process__figure { break-inside: avoid; }
   a { text-decoration: underline; }
 }

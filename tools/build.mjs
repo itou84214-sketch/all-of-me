@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 import { site } from "../data/site.js";
-import { works as handWritten } from "../data/works.js";
+import { works } from "../data/works.js";
 import { profiles } from "../data/profiles.js";
 import { page, joinUrl } from "./render/layout.mjs";
 import { home, workCard } from "./render/home.mjs";
@@ -31,23 +31,6 @@ import { workPage } from "./render/work.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rel = (...p) => path.join(ROOT, ...p);
-
-/* ---- 作品データは 2 か所から集めます ------------------------
-   data/works.js            … 手で書いたもの
-   data/works.generated.js  … works-src/ から自動で作られたもの
-                              （python tools/import-works.py で作ります）
-
-   自動生成のファイルはまだ無いことがあるので、読めなければ
-   「0 件」として静かに続けます。ここで止める必要はありません。 */
-let generated = [];
-try {
-  ({ generatedWorks: generated } = await import("../data/works.generated.js"));
-} catch {
-  generated = [];
-}
-const works = [...handWritten, ...generated].sort(
-  (a, b) => b.year - a.year || a.slug.localeCompare(b.slug)
-);
 
 /* ファイルがあるか調べる（無くてもエラーにしない） */
 async function exists(p) {
@@ -241,13 +224,7 @@ async function buildVariant(profile, thumbs, thumbSizes) {
 
   /* ---- 作品カードと詳細ページ ---- */
   const sorted = [...works].sort((a, b) => (b.year || 0) - (a.year || 0));
-
-  /* カードは 2 つに分けます。
-       galleryCards … 作品そのものだけを見せるもの（詳細ページなし）
-       storyCards   … 制作の過程まで読めるもの（詳細ページあり）
-     トップページでは「まず作品を眺める」「次に過程を読む」の順に並べます。 */
-  const galleryCards = [];
-  const storyCards = [];
+  const cardHtml = [];
   const detailSlugs = [];
   let featured = null;
 
@@ -256,10 +233,7 @@ async function buildVariant(profile, thumbs, thumbSizes) {
     const thumbSize = thumbSizes[work.slug] || null;
     const href = work.detail ? `works/${work.slug}/` : null;
 
-    const card = workCard(work, { href, thumbImage, thumbSize });
-    if (href) storyCards.push(card);
-    else galleryCards.push(card);
-
+    cardHtml.push(workCard(work, { href, thumbImage, thumbSize }));
     if (!featured && href) featured = { work, href, thumbImage, thumbSize };
 
     if (work.detail) {
@@ -298,12 +272,7 @@ async function buildVariant(profile, thumbs, thumbSizes) {
     description: view.description,
     canonical: view.url,
     head: `<script type="application/ld+json">${JSON.stringify(personLd)}</script>`,
-    content: home(view, {
-      gallery: galleryCards.join("\n\n"),
-      stories: storyCards.join("\n\n"),
-      galleryCount: galleryCards.length,
-      storyCount: storyCards.length,
-    }, featured),
+    content: home(view, cardHtml.join("\n\n"), featured),
     isHome: true,
     image: featured && featured.thumbImage ? joinUrl(view.url, featured.thumbImage) : null,
   });
@@ -519,8 +488,7 @@ async function build() {
 
   for (const entry of await readdir(ROOT, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    /* works-src は作品の原本を置く場所で、生成物ではありません */
-    if (["assets", "data", "tools", "works", "works-src"].includes(entry.name)) continue;
+    if (["assets", "data", "tools", "works"].includes(entry.name)) continue;
     /* .git や .vscode など、ドットで始まるフォルダは生成物ではないので触れない */
     if (entry.name.startsWith(".")) continue;
     if (!aliveVariants.has(entry.name)) {
@@ -535,7 +503,7 @@ async function build() {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
       if (entry.isDirectory() && !aliveWorks.has(entry.name)) {
         const p = path.join(v, "works", entry.name).replace(/\\/g, "/");
-        console.log(`  ※ ${p}/ は今の作品データに対応していません。不要なら手で削除してください。`);
+        console.log(`  ※ ${p}/ は今の works.js に対応していません。不要なら手で削除してください。`);
       }
     }
   }

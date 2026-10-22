@@ -180,7 +180,6 @@ export const site = {
   /* ---- ナビゲーション ---------------------------------- */
   nav: [
     { id: "works",       label: "Works" },
-    { id: "making",      label: "Making" },
     { id: "about",       label: "About" },
     { id: "skills",      label: "Skills" },
     { id: "development", label: "Development" },
