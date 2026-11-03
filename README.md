@@ -293,7 +293,6 @@ cd "..\"          # テスト フォルダへ
 
 - `tools/` と各 `README.md`（開発用のファイル）
 - `portfolio/data/`（文章の元データ。ページ側に出力済みなので不要）
-- `latte-art/雨音喫茶.mp3`（`bgm.mp3` と中身が同じ未使用ファイル・約 6MB）
 
 **注意:** `portfolio/` の中身を更新したときは、
 先に `node tools/build.mjs` を実行してからデプロイしてください。
@@ -303,10 +302,12 @@ cd "..\"          # テスト フォルダへ
 
 ```
 https://dcebidtk8d28l.cloudfront.net/
-├── /                        → 以前つくったゴッホ風サイト（そのまま）
-├── /portfolio/r-________/   → このポートフォリオ
-└── /latte-art/              → Latte Art Breaker（作品ページからリンク）
+├── /                        → よるびとのサイト（テスト/site/）
+└── /portfolio/r-________/   → このポートフォリオ
 ```
+
+Latte Art Breaker は別のプロジェクトで、公開先も
+`https://dk4ldbc0vohw2.cloudfront.net/` に分かれています（作品ページからリンク）。
 
 `/portfolio/` 自体は中身が無いので、開くとエラーになります。
 これは意図した状態です（サイト本体は `r-________/` の中だけにあります）。
@@ -356,7 +357,6 @@ aws cloudfront test-function --name dir-index-rewrite --stage DEVELOPMENT `
 1. ACM（**us-east-1** で発行）で証明書を取る
 2. CloudFront の Alternate domain name に追加して証明書を紐づける
 3. `data/site.js` の `url` を新しいドメインに書き換えて `node tools/build.mjs`
-4. `data/works.js` の `live`（latte-art のリンク）も書き換える
 
 ---
 
